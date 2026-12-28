@@ -1,0 +1,88 @@
+%-------------------------
+% Writing sample: policy memo
+% Author: Noah Daniel
+%-------------------------
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, top=1.8cm, bottom=1.8cm, left=2cm, right=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% Section style matching the CV
+\titleformat{\section}{\scshape\large}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\setlist{leftmargin=1.2em, itemsep=2pt, topsep=2pt}
+
+% Mark open points in red; remove before submitting
+\newcommand{\openpt}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+{\LARGE\scshape Policy Memo}\par\vspace{4pt}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\textbf{To:}      & Ministry of Economy and Finance, Kingdom of Cambodia \\
+\textbf{From:}    & Noah Daniel \\
+\textbf{Date:}    & December 2026 \\
+\textbf{Subject:} & Expensive industrial power will limit Cambodia's export diversification \\
+\end{tabularx}
+\vspace{-2pt}\noindent\rule{\textwidth}{0.8pt}
+
+%-----------BOTTOM LINE-----------
+\section{Bottom line}
+Cambodia's industrial electricity is the most expensive among its peers, at 13.7 US cents/kWh. So far this has hardly slowed growth, because Cambodia exports mainly electricity-light goods such as garments, travel goods and rice. But the products it needs to diversify into are almost twice as electricity-intensive as its current export basket. Unless power gets cheaper, electricity will become a binding constraint just as trade preferences erode with LDC graduation in 2029. The fastest fixes cost the budget little: make rooftop solar bankable for firms, and expand the transmission link to cheap hydropower from Laos.
+
+%-----------WHY EXPENSIVE-----------
+\section{Why industrial power is so expensive}
+Cambodia's industrial medium-voltage tariff of 13.7 cents/kWh (2024) is 1.7 times Vietnam's (8.1 cents) and above Thailand (10.8), Sri Lanka (12.8), Bangladesh (9.4) and Laos (8.8). It has been frozen since 2020, and cross-subsidies from industrial and commercial users keep lifeline household rates low.
+
+The root cause is a transmission bottleneck. Hydropower imports from Laos are Cambodia's cheapest imported source at about 6 cents/kWh, but these imports already max out the 325\,MW Don Sahong supply. A 2,400\,MW import deal signed in 2019 still lacks its 500\,kV line, stalled by a routing dispute through Prey Lang forest. While demand grew from 3.5 to 20\,TWh, imports plateaued at 3--5\,TWh. Imported Indonesian coal filled the gap: it now supplies 51\% of domestic generation and sets the marginal price.
+
+%-----------EVIDENCE-----------
+\section{Evidence that electricity shapes what Cambodia produces}
+I assign each export product an electricity intensity: the electricity share of its sector's intermediate inputs relative to the economy average (US input-output tables, mapped from NAICS 3-digit sectors to HS 4-digit products).
+\begin{itemize}
+  \item \textbf{Exports avoid electricity-heavy products.} Textiles, travel goods and rice each contributed over 6\% of export growth since 2000. Apart from re-exported semiconductors, only two above-average products contributed noticeably: tyres (3.4\%) and gold (2.2\%). The pattern holds for 2014--24, despite rising power supply.
+  \item \textbf{The next products need more power.} The Growth Lab's balanced-portfolio Strategic Bets for Cambodia have a mean electricity intensity of 0.87, against 0.46 for today's export basket (Figure~1).
+  \item \textbf{Firms pay to work around the grid.} 26.8\% of Cambodian firms own a generator, against 8.0\% in neighbouring Vietnam, Laos and Thailand; among direct exporters it is 97.6\%. Large exporters such as Vanco Industries, an H\&M supplier with 4,000 workers, are installing rooftop solar to cut costs.
+\end{itemize}
+One test is inconclusive: tariff changes do not move with GDP growth ($r = 0.25$, $p = 0.28$). This is unsurprising: administered tariffs have barely changed, leaving little variation to identify an effect.
+
+\begin{figure}[h]
+  \centering
+  % Replace fig1.pdf with your R chart (e.g. ggsave("fig1.pdf", width = 7, height = 3))
+  \IfFileExists{fig1.pdf}{%
+    \includegraphics[width=0.85\textwidth]{fig1.pdf}%
+  }{%
+    \fbox{\parbox[c][4.8cm][c]{0.83\textwidth}{\centering\openpt{INSERT fig1.pdf: density of electricity intensity, 2024 exports vs.\ Strategic Bets products, means 0.46 and 0.87 marked}}}%
+  }
+  \caption{Electricity intensity of Cambodia's 2024 exports vs.\ its Strategic Bets products. Sources: Atlas of Economic Complexity; US BEA input-output tables; own calculations.}
+\end{figure}
+
+%-----------FINANCE-----------
+\section{What is not binding: finance}
+Finance looks like a candidate, with real lending rates averaging 8.5\% since 2019 and a deposit-lending spread of 9.2 points, double most peers. But the evidence points away from it. Growth does not respond to the lending rate ($r = 0.09$, $p = 0.64$), and investment follows FDI instead ($r = 0.63$). Firms finance 87\% of investment internally, and 85\% say they do not need a loan. The problem is low returns in electricity-heavy sectors, not access to credit.
+
+%-----------RECOMMENDATIONS-----------
+\section{Recommendations}
+\begin{enumerate}
+  \item \textbf{Make rooftop solar bankable for firms.} Solar is Cambodia's cheapest source, with over 4\,kWh/kWp of photovoltaic potential across most of the country. The 2023 reform allowed grid connection, but compensation charges reviewed every 6--12 months keep returns unpredictable. The Electricity Authority of Cambodia should fix these charges for at least five years and guarantee a feed-in price for surplus power, for example 90\% of the industrial tariff. This costs the budget nothing, and pricing feed-in below the tariff protects the finances of the state utility EDC, the main source of resistance.
+  \item \textbf{Expand the transmission link to Laos.} Upgrading the interconnector, and settling the 500\,kV line's route, would replace marginal coal power with Cambodia's cheapest import source. Development partners such as the ADB can co-finance it. To limit drought risk from relying on hydropower, interconnections with Thailand and Vietnam should follow.
+  \item \textbf{Plan power around the diversification strategy.} The 2022--2040 Power Development Plan's preferred scenario already rules out new coal. Making its targets binding, and prioritising grid upgrades near the Special Economic Zones that host target industries, would give investors in electricity-intensive sectors the certainty they need.
+\end{enumerate}
+
+\vfill
+{\footnotesize\itshape This memo draws on a growth diagnostic of Cambodia prepared at LSE (PP413, 2026). Data: World Bank WDI and Enterprise Survey 2023; Electricity Authority of Cambodia; BloombergNEF Climatescope; Atlas of Economic Complexity. See also AMRO (2026), \emph{Cambodia Annual Consultation Report}, Annex 3.}
+
+\end{document}

@@ -1,0 +1,23 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+.httr-oauth
+
+# Restricted data: licences do not allow redistribution (see README)
+data/restricted/*
+!data/restricted/README.md
+
+# LaTeX build files
+memo/*.aux
+memo/*.log
+memo/*.out
+
+# macOS
+.DS_Store
+
+# Generated results: recreate with run_all.R
+output/figures/*
+!output/figures/.gitkeep
+output/tables/*
+!output/tables/.gitkeep
