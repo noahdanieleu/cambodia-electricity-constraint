@@ -9,8 +9,8 @@
 #   3. Merge with Atlas HS92 4-digit trade data for Cambodia (Atlas API)
 #   4. Figures + memo numbers: export basket 0.46 vs Strategic Bets 0.87
 #
-# This is a reconstruction of the measure in the PP413 final report (whose
-# original code was lost). The report's figures were 0.595 and 0.782; the
+# This is a reconstruction of the measure in the PP413 final report. 
+# The report's figures were 0.595 and 0.782; the
 # difference comes from the aggregation level (electronics at NAICS 334
 # rather than semiconductors alone) and revised Atlas data. See README.
 # =============================================================================
@@ -225,6 +225,10 @@ check("Matched share of 2024 export value (%)", cov * 100, digits = 1)
 check("Export-weighted mean intensity, 2024 basket", basket_mean, memo = "0.46")
 check("Mean intensity, Strategic Bets products", bets_mean, memo = "0.87")
 check("Ratio Strategic Bets / basket", bets_mean / basket_mean, memo = "almost twice")
+gtf_share <- g_00_24 %>%
+  filter(substr(hs4, 1, 2) %in% c("61", "62", "64") | hs4 == "4202") %>%
+  summarise(contrib = sum(contrib)) %>% pull(contrib)
+check("Garments, footwear, travel goods: share of export growth 2000-2024 (%)", gtf_share, memo = "48")
 top <- g_00_24 %>% arrange(desc(contrib)) %>% select(hs4, contrib, elec_intensity) %>% head(8)
 cat("  Largest contributions to export growth 2000-2024 (HS4, %, intensity):\n")
 print(top, n = 8)
@@ -253,13 +257,26 @@ fig1 <- ggplot(fig1_data, aes(elec_intensity, weight = w, fill = group, colour =
   geom_vline(data = means, aes(xintercept = m, colour = group),
              linetype = "dashed", linewidth = 0.8, show.legend = FALSE) +
   geom_text(data = means, aes(x = m, y = Inf, label = sprintf("mean %.2f", m), colour = group),
-            vjust = 1.5, hjust = -0.1, size = 3.5, inherit.aes = FALSE, show.legend = FALSE) +
+            vjust = 1.3, hjust = -0.08, size = 3.5, inherit.aes = FALSE, show.legend = FALSE) +
   scale_fill_manual(values = c("#E00025", "#3B3B98")) +
   scale_colour_manual(values = c("#B0001D", "#1E1E6E")) +
+  # extra headroom so the mean labels sit above both curves
+  scale_y_continuous(expand = expansion(mult = c(0, 0.22))) +
   coord_cartesian(xlim = c(0, 3)) +
   labs(x = "Electricity intensity (1 = US economy average)", y = "Density",
        fill = NULL, colour = NULL) +
-  th + theme(legend.position = "bottom")
+  th
+# Legend inside the empty upper-right area, so no extra row is needed below the plot
+# (ggplot2 >= 3.5 uses legend.position.inside; older versions take coordinates directly)
+legend_inside <- if (utils::packageVersion("ggplot2") >= "3.5.0") {
+  theme(legend.position = "inside", legend.position.inside = c(0.98, 0.95))
+} else {
+  theme(legend.position = c(0.98, 0.95))
+}
+fig1 <- fig1 + legend_inside +
+  theme(legend.justification = c(1, 1),
+        legend.background = element_rect(fill = "white", colour = NA),
+        legend.key.size = unit(0.4, "cm"))
 
-ggsave(file.path(out_dir, "fig1.pdf"), fig1, width = 7, height = 3)
-ggsave(file.path(out_dir, "fig1.png"), fig1, width = 7, height = 3, dpi = 300, bg = "white")
+ggsave(file.path(out_dir, "fig1.pdf"), fig1, width = 7, height = 2.6)
+ggsave(file.path(out_dir, "fig1.png"), fig1, width = 7, height = 2.6, dpi = 300, bg = "white")

@@ -2,17 +2,19 @@
 # 02_supply_bottleneck.R: Cambodia's electricity supply, imports and tariffs
 #
 # Memo claims produced here (see the MEMO CHECKS block at the end):
-#   - industrial tariff frozen since 2020
-#   - Laos hydropower is the cheapest imported source (~6 cents/kWh)
-#   - imports from Laos already max out the 325 MW Don Sahong supply
-#   - demand grew from 3.5 to 20 TWh while imports plateaued at 3-5 TWh
-#   - coal supplies 51% of domestic generation
+#   - industrial tariff 13.7 cents, frozen since 2020 (18.4 cents in 2016)
+#   - supply nearly tripled from 2016 to 20 TWh in 2024
+#   - Lao hydropower already uses the full 325 MW of the existing link (2024)
+#   - coal supplies 51% of domestic generation (2024)
 #   - tariff changes vs GDP growth: r = 0.25, p = 0.28
+# Note: in 2024 the EAC reclassified the Lao plant's 2,855.69 GWh from imports
+# to "EDC generation - Hydro Power Plant from Laos" (2024 report, Annex 2(b),
+# p. 77). The import series below adds it back so the years are comparable.
 #
 # Original header:
 # CAMBODIA ELECTRICITY SECTOR — Primary Data from EAC Annual Reports
 # 
-# v4: All corrections applied — LCOE chart, Don Sahong SPPA tariff revision,
+# v4: All corrections applied - LCOE chart, Don Sahong SPPA tariff revision,
 #     ADB solar PPA benchmark, full residential IBT slabs, if_else→case_when.
 #
 # Source: EAC Annual Reports 2003–2024 + UN Comtrade (HS 2701/2716)
@@ -1646,15 +1648,21 @@ check("Industrial MV tariff 2020-2024 (cents/kWh)",
       memo = "13.7, frozen since 2020")
 laos_2024 <- eac_imports$laos_corrected_gwh[eac_imports$year == 2024]
 check("Laos imports 2024, corrected (GWh)", laos_2024, digits = 0)
-check("Don Sahong 325 MW running year-round (GWh)", 325 * 8.76, digits = 0)
-check("Utilisation of 325 MW supply (%)", laos_2024 / (325 * 8.76) * 100, memo = "maxed out", digits = 0)
-check("Total supply 2012 (TWh)", eac_imports$total_available_gwh[eac_imports$year == 2012] / 1000, memo = "3.5", digits = 1)
+check("Use of the 325 MW Laos link 2024 (%): 2,855.69 GWh / (325 MW x 8,784 h)",
+      2855.69 / (325 * 8.784) * 100, memo = "full", digits = 0)
+check("Industrial MV tariff 2016 (cents/kWh)",
+      ind_tariff_extended$ind_usd_cents[ind_tariff_extended$year == 2016], memo = "18.4")
+tot <- function(y) eac_imports$total_available_gwh[eac_imports$year == y]
+check("Total supply 2024 / 2016", tot(2024) / tot(2016), memo = "nearly three times", digits = 2)
 check("Total supply 2024 (TWh)", eac_imports$total_available_gwh[eac_imports$year == 2024] / 1000, memo = "20", digits = 1)
 imp <- eac_imports %>% filter(year >= 2019)
 check("Imports 2019-2024, corrected: min-max (TWh)",
       sprintf("%.1f-%.1f", min(imp$total_import_corrected_gwh) / 1000, max(imp$total_import_corrected_gwh) / 1000),
-      memo = "3-5")
+      memo = "not in memo (team report: 3-5)")
 g24 <- gen_by_source %>% filter(year == 2024)
-check("Coal share of domestic generation 2024 (%)", g24$coal_gwh / g24$total_gen * 100, memo = "51", digits = 0)
+check("Coal share of domestic generation 2024 (%)", g24$coal_gwh / g24$total_gen * 100, digits = 0)
+check("Coal share of total supply 2024 (%): 9,428.14 / 20,005.32", 9428.14 / tot(2024) * 100, memo = "47", digits = 0)
+check("Imported power share of total supply 2024 (%): (1,668.98 + 2,855.69) / 20,005.32",
+      (1668.98 + 2855.69) / tot(2024) * 100, memo = "23", digits = 0)
 check("Industrial tariff change vs GDP growth", cl_ind, memo = "r = 0.25, p = 0.28")
 check("Residential tariff change vs GDP growth", cl_res)

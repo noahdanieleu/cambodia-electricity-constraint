@@ -1,9 +1,9 @@
 # =============================================================================
 # 01_tariffs_peers.R: industrial electricity prices, Cambodia vs peers
 #
-# Memo: "Cambodia's industrial medium-voltage tariff of 13.7 cents/kWh (2024)
-#        is 1.7 times Vietnam's (8.1 cents) and above Thailand (10.8),
-#        Sri Lanka (12.8), Bangladesh (9.4) and Laos (8.8)."
+# Memo: "EDC's standard industrial tariff at medium voltage is 13.7 cents/kWh
+#        [...] 1.7 times Vietnam's 8.1 cents and above Thailand (10.8),
+#        Morocco (10.8), Sri Lanka (12.8), Bangladesh (9.4) and Laos (8.8)."
 #
 # Sources: BloombergNEF Climatescope 2025 (peers); Cambodia corrected to the
 # EDC administered MV tariffs reported by the Electricity Authority of
@@ -51,7 +51,10 @@ elec <- tribble(
   "Sri Lanka",   2021,   73.90, 119.48,  89.50,  75.11,
   "Sri Lanka",   2022,   63.32,  75.24,  64.36,  54.53,
   "Sri Lanka",   2023,  117.95, 141.98, 130.93, 132.85,
-  "Sri Lanka",   2024,  128.07, 154.15, 142.15, 144.24
+  "Sri Lanka",   2024,  128.07, 154.15, 142.15, 144.24,
+  # Morocco: closest non-Asian peer in the global clustering (script 06);
+  # Climatescope 2025, 2024 values only
+  "Morocco",     2024,  107.81, 107.81, 111.16, 117.87
 ) %>%
   mutate(is_cambodia = country == "Cambodia")
 
@@ -94,6 +97,12 @@ p2 <- ind_2024 %>%
        caption = "Source: BloombergNEF Climatescope 2025; Cambodia: EDC tariff (EAC).") + th
 save_fig(p2, "01_industrial_prices_2024", w = 8, h = 4.5)
 
-# Note: Bloomberg's own 2024 figure for Cambodia is $179/MWh (2.2x Vietnam).
-# The memo uses the lower administered EDC tariff, so its 1.7x is conservative;
-# sources using Bloomberg's figure (e.g. AMRO 2026) report a gap above 2x.
+# Note on Climatescope's own Cambodia figures (climatescope_electricity_prices_wide.csv):
+# - 2019-2023: its "Industrial" price (158-159 $/MWh) equals EDC's commercial MV
+#   tariff, and its "Commercial" price (137-147) equals EDC's industrial MV tariff.
+#   The two labels appear to be swapped, so we use the EDC tariffs from the EAC
+#   reports for both categories.
+# - 2024: its "Industrial" price rises to 179 $/MWh (2.2x Vietnam) although EDC's
+#   tariffs did not change; the source of this jump is undocumented.
+# Either way, Climatescope's industrial figure is above EDC's 137 $/MWh, so the
+# memo's 1.7x is conservative.

@@ -27,7 +27,7 @@ peer_labels <- c(KHM = "Cambodia", VNM = "Vietnam", LAO = "Laos",
                  LKA = "Sri Lanka")
 peer_colors <- c(Cambodia = "#E00025", Vietnam = "#E8722A", Thailand = "#000080",
                  Laos = "#40E0D0", Myanmar = "#90EE90", Bangladesh = "#006400",
-                 `Sri Lanka` = "#6B8E23")
+                 `Sri Lanka` = "#6B8E23", Morocco = "#8E6BBF")
 
 # --- Theme -------------------------------------------------------------------
 th <- theme_minimal(base_size = 12) +

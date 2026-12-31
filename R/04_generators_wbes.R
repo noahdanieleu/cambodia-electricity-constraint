@@ -1,9 +1,11 @@
 # =============================================================================
 # 04_generators_wbes.R: firms working around the grid (Enterprise Surveys)
 #
-# Memo: "26.8% of Cambodian firms own a generator, against 8.0% in
-#        neighbouring Vietnam, Laos and Thailand; among direct exporters it
-#        is 97.6%."
+# Memo: "26.8% of Cambodian firms own a generator, against 8.0% in Vietnam,
+#        Laos and Thailand, and among direct exporters almost all do (97.6%).
+#        Yet outages hit a similar share of firms as in Vietnam and Laos (43%),
+#        and only 11.6% call electricity a major obstacle, fewer than in any
+#        neighbour."
 #
 # The World Bank Enterprise Survey microdata cannot be redistributed. Register
 # at https://www.enterprisesurveys.org and place the .dta files in
@@ -57,6 +59,18 @@ gen_stats <- function(file, country, year, neighbour) {
   l1  <- clean(df$l1)                                    # permanent full-time employees
   b2b <- if ("b2b" %in% names(df)) clean(df$b2b) else rep(NA_real_, nrow(df))   # % foreign ownership
   c30a <- clean(df$c30a)                                 # electricity as obstacle (0-4)
+  # Further electricity questions (standard ES questionnaire), for a balanced reading:
+  getv <- function(v) if (v %in% names(df)) clean(df[[v]]) else rep(NA_real_, nrow(df))
+  c6   <- getv("c6")                                     # experienced outages last year (1 = yes)
+  c7   <- getv("c7")                                     # outages in a typical month
+  c8   <- getv("c8")                                     # average duration (hours)
+  c9a  <- getv("c9a")                                    # losses from outages, % of annual sales
+  c11  <- getv("c11")                                    # % of electricity from own/shared generator
+  # Biggest obstacle (m1a): match the value label, since codes differ across survey waves
+  m1a_lab <- if ("m1a" %in% names(df)) as.character(haven::as_factor(df$m1a)) else rep(NA_character_, nrow(df))
+  big_elec <- ifelse(is.na(m1a_lab) | grepl("^Don|^Does not|^Refus", m1a_lab), NA,
+                     grepl("lectric", m1a_lab))
+  wmean <- function(x, w) { ok <- !is.na(x) & !is.na(w); if (!any(ok)) NA_real_ else weighted.mean(x[ok], w[ok]) }
 
   tibble(
     country, year, neighbour,
@@ -66,7 +80,13 @@ gen_stats <- function(file, country, year, neighbour) {
     pct_generator_exporters = wshare(ifelse(d3c > 10, gen, NA), w),   # direct exports > 10% of sales
     pct_generator_large     = wshare(ifelse(l1 >= 100, gen, NA), w),
     pct_generator_foreign   = wshare(ifelse(b2b >= 10, gen, NA), w),
-    pct_elec_major_obstacle = wshare(ifelse(is.na(c30a), NA, c30a >= 3), w)
+    pct_elec_major_obstacle = wshare(ifelse(is.na(c30a), NA, c30a >= 3), w),
+    pct_elec_biggest_obstacle = wshare(big_elec, w),
+    pct_outages             = wshare(ifelse(is.na(c6), NA, c6 == 1), w),
+    outages_per_month       = wmean(ifelse(c6 == 1, c7, NA), w),       # among firms with outages
+    outage_hours            = wmean(ifelse(c6 == 1, c8, NA), w),
+    loss_pct_sales          = wmean(ifelse(c6 == 1, c9a, NA), w),
+    pct_elec_from_generator = wmean(ifelse(gen, c11, NA), w)            # among generator owners
   )
 }
 
@@ -86,6 +106,30 @@ check("Cambodia 2023: direct exporters (>10% of sales)", khm23$pct_generator_exp
       memo = "97.6", digits = 1)
 check("Cambodia 2023: large firms (100+ employees)", khm23$pct_generator_large, digits = 1)
 check("Cambodia 2023: foreign-owned (10%+)", khm23$pct_generator_foreign, digits = 1)
+
+check("Cambodia 2023: firms with outages", khm23$pct_outages, memo = "43", digits = 0)
+check("Cambodia 2023: electricity a major obstacle", khm23$pct_elec_major_obstacle, memo = "11.6", digits = 1)
+check("Lowest 'major obstacle' share among neighbours", min(neigh$pct_elec_major_obstacle, na.rm = TRUE),
+      memo = "above 11.6", digits = 1)
+
+# Morocco (peer outside Asia, script 06): published Enterprise Survey indicators,
+# since the microdata are not used here. Source: enterprisesurveys.org, Morocco 2023,
+# "Infrastructure" indicators (survey-weighted, World Bank definitions).
+morocco_published <- tibble(
+  country = "Morocco", year = 2023,
+  pct_generator_all       = 2.8,
+  pct_outages             = 10.9,
+  outages_per_month       = 0.2,
+  pct_elec_major_obstacle = 21.7
+)
+cat("\n=== 04 Morocco 2023 (published indicators, not computed from microdata) ===\n")
+print(morocco_published, width = Inf)
+
+cat("\n=== 04 Balance: other electricity answers (survey-weighted) ===\n")
+print(gen %>% select(country, year, pct_elec_major_obstacle, pct_elec_biggest_obstacle,
+                     pct_outages, outages_per_month, outage_hours, loss_pct_sales,
+                     pct_elec_from_generator) %>%
+        mutate(across(where(is.double) & !year, ~ round(.x, 1))), width = Inf)
 
 # --- Figure -------------------------------------------------------------------
 p <- gen %>%

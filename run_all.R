@@ -12,7 +12,7 @@ missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing)) install.packages(missing)
 
 scripts <- c("01_tariffs_peers.R", "02_supply_bottleneck.R", "03_electricity_intensity.R",
-             "04_generators_wbes.R", "05_finance.R")
+             "04_generators_wbes.R", "05_finance.R", "06_peer_selection_world.R", "07_peer_basket_intensity.R")
 
 for (s in scripts) {
   cat("\n##########", s, "##########\n")

@@ -13,7 +13,8 @@
 \usepackage{xcolor}
 \usepackage[font=small,labelfont=bf,skip=4pt]{caption}
 \usepackage{tabularx}
-\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage[colorlinks=true, urlcolor=blue!60!black, linkcolor=black, citecolor=black]{hyperref}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -22,11 +23,10 @@
 % Section style matching the CV
 \titleformat{\section}{\scshape\large}{}{0em}{}[\titlerule]
 \titlespacing*{\section}{0pt}{8pt}{4pt}
-
 \setlist{leftmargin=1.2em, itemsep=2pt, topsep=2pt}
 
-% Mark open points in red; remove before submitting
-\newcommand{\openpt}[1]{\textcolor{red}{[#1]}}
+% Source markers, e.g. \src{1, p.~39}
+\newcommand{\src}[1]{\textsuperscript{[#1]}}
 
 \begin{document}
 
@@ -36,53 +36,60 @@
 \textbf{From:}    & Noah Daniel \\
 \textbf{Date:}    & December 2026 \\
 \textbf{Subject:} & Expensive industrial power will limit Cambodia's export diversification \\
+\textbf{Code:}    & Replication code and data at \href{https://github.com/noahdanieleu/cambodia-electricity-constraint}{github.com/noahdanieleu/cambodia-electricity-constraint} \\
 \end{tabularx}
 \vspace{-2pt}\noindent\rule{\textwidth}{0.8pt}
 
-%-----------BOTTOM LINE-----------
-\section{Bottom line}
-Cambodia's industrial electricity is the most expensive among its peers, at 13.7 US cents/kWh. So far this has hardly slowed growth, because Cambodia exports mainly electricity-light goods such as garments, travel goods and rice. But the products it needs to diversify into are almost twice as electricity-intensive as its current export basket. Unless power gets cheaper, electricity will become a binding constraint just as trade preferences erode with LDC graduation in 2029. The fastest fixes cost the budget little: make rooftop solar bankable for firms, and expand the transmission link to cheap hydropower from Laos.
+%-----------SUMMARY-----------
+\section{Summary}
+Cambodia grew by about 7\% a year for a quarter century, as foreign investors drawn by low labour costs and trade preferences built an export base in garments.\src{8, p.~20} Growth is projected to slow to 3.5\% in 2026,\src{8, p.~XI} and LDC graduation in 2029 will phase out preferences covering a third of exports.\src{8, p.~20} Sustaining growth requires more complex exports that compete without them. Drawing on a full growth diagnostic\src{7, p.~5; 9} that also found transport binding, this memo asks whether electricity will constrain that shift.
 
-%-----------WHY EXPENSIVE-----------
-\section{Why industrial power is so expensive}
-Cambodia's industrial medium-voltage tariff of 13.7 cents/kWh (2024) is 1.7 times Vietnam's (8.1 cents) and above Thailand (10.8), Sri Lanka (12.8), Bangladesh (9.4) and Laos (8.8). It has been frozen since 2020, and cross-subsidies from industrial and commercial users keep lifeline household rates low.
+\textbf{Bottom line.} At 13.7 US cents/kWh, Cambodia's industrial electricity is more expensive than in comparable countries in the region and beyond. Strong growth has masked this cost, as Cambodia's main exports, such as garments, need little electricity. But the more complex products within reach of its current export basket are almost twice as electricity-intensive as that basket.\src{6} Unless power gets cheaper, electricity will hold back that shift. The fastest fixes need no budget subsidy: make rooftop solar pay off for firms, and open the new power link to Laos to the cheapest suppliers.
 
-The root cause is a transmission bottleneck. Hydropower imports from Laos are Cambodia's cheapest imported source at about 6 cents/kWh, but these imports already max out the 325\,MW Don Sahong supply. A 2,400\,MW import deal signed in 2019 still lacks its 500\,kV line, stalled by a routing dispute through Prey Lang forest. While demand grew from 3.5 to 20\,TWh, imports plateaued at 3--5\,TWh. Imported Indonesian coal filled the gap: it now supplies 51\% of domestic generation and sets the marginal price.
+%-----------TEST 1-----------
+\section{Test 1 (price): Is electricity expensive? Yes}
+EDC's standard industrial tariff at medium voltage, 13.7 cents/kWh, has not changed since 2020 and remains high despite government subsidies to hold it stable.\src{1, p.~39; 7, p.~21} It is 1.7 times Vietnam's 8.1 cents and above every other peer: Thailand (10.8), Morocco (10.8), Sri Lanka (12.8), Bangladesh (9.4) and Laos (8.8).\src{3} The peers come from a clustering on structural indicators,\src{7, p.~60} and Morocco, a close match in a global run (see code), shows that the gap is not merely regional.
 
-%-----------EVIDENCE-----------
-\section{Evidence that electricity shapes what Cambodia produces}
-I assign each export product an electricity intensity: the electricity share of its sector's intermediate inputs relative to the economy average (US input-output tables, mapped from NAICS 3-digit sectors to HS 4-digit products).
+Cheap supply has not kept pace with demand. Of the 20\,TWh supplied in 2024, nearly three times the 2016 level, about 70\% depended on imports: 23\% was imported power and 47\% came from plants burning imported coal.\src{1, pp.~35--36; 2, pp.~77--78; 7, p.~22} The cheapest import, Lao hydropower, already uses the full 325\,MW of the existing link.\src{2, p.~77; 7, pp.~20, 22} The new 500\,kV line to Laos was still unfinished in late 2025,\src{1, p.~32} and EDC has already signed a purchase agreement for 1,800\,MW of Lao coal power, which would tie its costs even more closely to fuel prices.\src{1, pp.~22--23}
+
+%-----------TEST 2-----------
+\section{Test 2 (movements): Does growth respond to its price? Unclear}
+Tariff changes do not move with GDP growth ($r = 0.25$, $p = 0.28$), but there is little variation: the industrial rate fell from 18.4 to 13.7 cents in 2016--2020\src{7, p.~22} and has been frozen since. Effects should show mainly in power-hungry activities (Test 4).
+
+%-----------TEST 3-----------
+\section{Test 3 (bypassing): Do firms pay to work around the grid? Partly}
+More than a quarter of Cambodian firms (26.8\%) own a generator, against 8.0\% in its neighbours, and among direct exporters almost all do (97.6\%). Yet outages hit a similar share of firms as in Vietnam and Laos (43\%), and only 11.6\% call electricity a major obstacle, fewer than in any neighbour.\src{5} Surveys reach only operating firms, though, which mostly need little power (Test 4). Despite fees and caps, consumers had installed 164\,MW of rooftop solar by 2025, 3\% of national capacity.\src{1, p.~81}
+
+%-----------TEST 4-----------
+\section{Test 4 (camels and hippos): Do exports avoid power-hungry products? Yes}
+Each export product gets an electricity intensity, its sector's electricity share of intermediate inputs relative to the economy average in US input-output tables mapped to HS4:\src{6} a measure of relative needs, not of Cambodian firms' actual use.
 \begin{itemize}
-  \item \textbf{Exports avoid electricity-heavy products.} Textiles, travel goods and rice each contributed over 6\% of export growth since 2000. Apart from re-exported semiconductors, only two above-average products contributed noticeably: tyres (3.4\%) and gold (2.2\%). The pattern holds for 2014--24, despite rising power supply.
-  \item \textbf{The next products need more power.} The Growth Lab's balanced-portfolio Strategic Bets for Cambodia have a mean electricity intensity of 0.87, against 0.46 for today's export basket (Figure~1).
-  \item \textbf{Firms pay to work around the grid.} 26.8\% of Cambodian firms own a generator, against 8.0\% in neighbouring Vietnam, Laos and Thailand; among direct exporters it is 97.6\%. Large exporters such as Vanco Industries, an H\&M supplier with 4,000 workers, are installing rooftop solar to cut costs.
+  \item \textbf{Today's exports need little power.} Garments, footwear and travel goods contributed 48\% of export growth since 2000. Apart from re-exported semiconductors, only two above-average products contributed noticeably: tyres (3.4\%) and gold (2.2\%).
+  \item \textbf{Peers export more power-hungry goods.} Five of six peers have more electricity-intensive export baskets than Cambodia; only Bangladesh, even more reliant on garments, scores lower.\src{6}
+  \item \textbf{The next products need more.} The Atlas of Economic Complexity's balanced-portfolio Strategic Bets are more complex products close to Cambodia's existing capabilities. Their mean electricity intensity is 0.87, against 0.46 for today's export basket (Figure~1), so high power prices will weigh most on the products Cambodia needs next.
 \end{itemize}
-One test is inconclusive: tariff changes do not move with GDP growth ($r = 0.25$, $p = 0.28$). This is unsurprising: administered tariffs have barely changed, leaving little variation to identify an effect.
 
 \begin{figure}[h]
   \centering
-  % Replace fig1.pdf with your R chart (e.g. ggsave("fig1.pdf", width = 7, height = 3))
-  \IfFileExists{fig1.pdf}{%
-    \includegraphics[width=0.85\textwidth]{fig1.pdf}%
-  }{%
-    \fbox{\parbox[c][4.8cm][c]{0.83\textwidth}{\centering\openpt{INSERT fig1.pdf: density of electricity intensity, 2024 exports vs.\ Strategic Bets products, means 0.46 and 0.87 marked}}}%
-  }
-  \caption{Electricity intensity of Cambodia's 2024 exports vs.\ its Strategic Bets products. Sources: Atlas of Economic Complexity; US BEA input-output tables; own calculations.}
+  \includegraphics[width=0.67\textwidth]{fig1.pdf}
+  \caption{Electricity intensity of Cambodia's 2024 exports vs.\ its Strategic Bets products (1 = US economy average). Sources: Atlas of Economic Complexity; US BEA input-output tables; own calculations.}
 \end{figure}
 
-%-----------FINANCE-----------
-\section{What is not binding: finance}
-Finance looks like a candidate, with real lending rates averaging 8.5\% since 2019 and a deposit-lending spread of 9.2 points, double most peers. But the evidence points away from it. Growth does not respond to the lending rate ($r = 0.09$, $p = 0.64$), and investment follows FDI instead ($r = 0.63$). Firms finance 87\% of investment internally, and 85\% say they do not need a loan. The problem is low returns in electricity-heavy sectors, not access to credit.
+%-----------POLITICAL ECONOMY-----------
+\section{Why this has not happened yet}
+EDC, the national grid operator, buys most of its power from independent producers but sells at regulated tariffs,\src{1, pp.~10, 15, 19} so every kWh firms generate themselves cuts its revenue. Rooftop solar is restricted accordingly: systems above 10\,kW pay a compensation tariff of 3.7--6.0 cents/kWh while their surplus power earns nothing,\src{1, p.~41; 10, p.~6} and new capacity is capped at 30\,MW a year.\src{10, p.~8} Rooftop capacity has therefore grown only about 30\,MW a year,\src{10, p.~3} while utility-scale solar, which EDC buys itself, grew by 410\,MW to 1,207\,MW in 2025 alone.\src{1, p.~82} A 900\,MW LNG plant due in 2026--27, whose delivered cost would exceed current tariffs, adds to the pressure,\src{10, pp.~9--10} so reform must protect EDC's finances.
 
 %-----------RECOMMENDATIONS-----------
 \section{Recommendations}
 \begin{enumerate}
-  \item \textbf{Make rooftop solar bankable for firms.} Solar is Cambodia's cheapest source, with over 4\,kWh/kWp of photovoltaic potential across most of the country. The 2023 reform allowed grid connection, but compensation charges reviewed every 6--12 months keep returns unpredictable. The Electricity Authority of Cambodia should fix these charges for at least five years and guarantee a feed-in price for surplus power, for example 90\% of the industrial tariff. This costs the budget nothing, and pricing feed-in below the tariff protects the finances of the state utility EDC, the main source of resistance.
-  \item \textbf{Expand the transmission link to Laos.} Upgrading the interconnector, and settling the 500\,kV line's route, would replace marginal coal power with Cambodia's cheapest import source. Development partners such as the ADB can co-finance it. To limit drought risk from relying on hydropower, interconnections with Thailand and Vietnam should follow.
-  \item \textbf{Plan power around the diversification strategy.} The 2022--2040 Power Development Plan's preferred scenario already rules out new coal. Making its targets binding, and prioritising grid upgrades near the Special Economic Zones that host target industries, would give investors in electricity-intensive sectors the certainty they need.
+  \item \textbf{Make rooftop solar pay off for firms.} The government should commit not to raise the compensation tariff for five years, lift the annual cap from 30 to 100\,MW, still only about 7\% of supply growth,\src{1, pp.~35, 81} and have EDC pay for surplus power at the generation cost of new LNG power, about 12 cents/kWh. This needs no budget subsidy: EDC keeps its compensation income and pays no more for surplus solar than for LNG power.\src{10, p.~9}
+  \item \textbf{Open the new Laos link to the cheapest power.} Before further coal contracts fill the 500\,kV line, EDC should award its remaining capacity by competitive tender rather than bilateral deals. Lao hydropower, at about 6 cents/kWh, would undercut Lao coal power at 7.7 cents.\src{4, 7, p.~20}
+  \item \textbf{Plan power around the diversification strategy.} The government should make the no-new-coal scenario of the 2022--2040 Power Development Plan\src{7, p.~50} binding and procure new firm capacity, including storage, by competitive tender. Grid upgrades, financed with concessional loans, should prioritise the Special Economic Zones that host target industries.
 \end{enumerate}
 
+
 \vfill
-{\footnotesize\itshape This memo draws on a growth diagnostic of Cambodia prepared at LSE (PP413, 2026). Data: World Bank WDI and Enterprise Survey 2023; Electricity Authority of Cambodia; BloombergNEF Climatescope; Atlas of Economic Complexity. See also AMRO (2026), \emph{Cambodia Annual Consultation Report}, Annex 3.}
+{\footnotesize
+\textbf{Sources.} [1] Electricity Authority of Cambodia (EAC), \href{https://eac.gov.kh/site/viewfile?param=annual_report\%2Fenglish\%2FAnnual-Report-2025-en.pdf&lang=en}{\emph{Report on Power Sector for the Year 2025}}. [2] EAC, \href{https://eac.gov.kh/site/viewfile?param=annual_report\%2Fenglish\%2FAnnual-Report-2024-en.pdf&lang=en}{\emph{Report on Power Sector for the Year 2024}}. [3] BloombergNEF, \href{https://www.global-climatescope.org/}{Climatescope 2025}. [4] VOD, ``\href{https://vodenglish.news/electricity-capacity-to-expand-with-laos-coal-deal/}{Electricity Capacity to Expand With Laos Coal Deal}'', 12 Sep 2019. [5] World Bank \href{https://www.enterprisesurveys.org}{Enterprise Surveys} (KHM 2023, VNM 2023, LAO 2024, THA 2016). [6] US BEA, \href{https://www.bea.gov/industry/input-output-accounts-data}{2017 Use Table}; \href{https://atlas.hks.harvard.edu/data-downloads}{Atlas of Economic Complexity}. [7] Baghaie, Daniel et al. (2026), \emph{A Growth Diagnostic of Cambodia}, LSE; the code updates some figures. [8] World Bank, \href{https://documents1.worldbank.org/curated/en/099120826110522633/pdf/P519920-18947224-9c0e-48fb-8521-8c3265a3f9c6.pdf}{\emph{Cambodia Economic Update}}, Dec 2026. [9] Hausmann, Rodrik and Velasco (2008), ``Growth Diagnostics'', in \href{https://growthlab.hks.harvard.edu/?p=17143}{\emph{The Washington Consensus Reconsidered}}; \href{https://www.hks.harvard.edu/centers/cid/publications/faculty-working-papers/doing-growth-diagnostics-practice}{Hausmann, Klinger and Wagner (2008)}. [10] IEEFA, ``\href{https://ieefa.org/resources/cambodias-rooftop-solar-barriers-persist-amid-utility-scale-solar-surge}{Cambodia's Rooftop Solar Barriers Persist}'', Jun 2026.\par}
 
 \end{document}
