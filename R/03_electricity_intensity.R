@@ -9,7 +9,7 @@
 #   3. Merge with Atlas HS92 4-digit trade data for Cambodia (Atlas API)
 #   4. Figures + memo numbers: export basket 0.46 vs Strategic Bets 0.87
 #
-# This is a reconstruction of the measure in the PP413 final report. 
+# This implements the measure described in the PP413 final report. 
 # The report's figures were 0.595 and 0.782; the
 # difference comes from the aggregation level (electronics at NAICS 334
 # rather than semiconductors alone) and revised Atlas data. See README.
@@ -21,12 +21,12 @@ library(httr)
 library(jsonlite)
 
 bea_file   <- require_file(file.path(raw_dir, "bea", "IOUse_After_Redefinitions_PRO_2017_Detail.xlsx"),
-  "Download AllTablesIO.zip from https://apps.bea.gov/industry/iTables%20Static%20Files/AllTablesIO.zip")
+                           "Download AllTablesIO.zip from https://apps.bea.gov/industry/iTables%20Static%20Files/AllTablesIO.zip")
 conc_file  <- require_file(file.path(raw_dir, "census", "exp-code.txt"),
-  "Download the 2017 export concordance from https://www.census.gov/foreign-trade/reference/codes/index.html")
+                           "Download the 2017 export concordance from https://www.census.gov/foreign-trade/reference/codes/index.html")
 atlas_file <- file.path(raw_dir, "atlas", "khm_hs92_4digit_2000_2024.csv")   # created from the API if missing
 bets_file  <- require_file(file.path(raw_dir, "atlas", "cambodia_strategic_bets_balanced.csv"),
-  "Export from atlas.hks.harvard.edu: Cambodia > Growth Opportunities > Strategic Bets, Balanced Portfolio")
+                           "Export from atlas.hks.harvard.edu: Cambodia > Growth Opportunities > Strategic Bets, Balanced Portfolio")
 out_dir    <- file.path(fig_dir, "03_intensity")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 

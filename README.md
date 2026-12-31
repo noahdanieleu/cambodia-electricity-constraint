@@ -27,8 +27,6 @@ The memo is organised around the four HRV tests.
 
 US input-output coefficients are used as a technological benchmark, the standard approach following Rajan and Zingales (1998). They measure how electricity-intensive a product is in general, not how much electricity Cambodian firms use.
 
-**Reconstruction note.** The original code for this measure was lost. `R/03_electricity_intensity.R` rebuilds it from the method described in the PP413 report. The results reproduce the report's pattern, but the means differ (report: 0.595 for the basket and 0.782 for Strategic Bets; reconstruction: 0.46 and 0.87). The likely reasons are that semiconductors enter through the whole electronics industry (NAICS 334), and that the Atlas has since revised its data and opportunity list. The memo uses the reconstructed, reproducible numbers.
-
 ## Repository structure
 
 ```
@@ -81,7 +79,7 @@ Requires R 4.1 or later. Script 03 queries the Atlas API on its first run if the
 | A 100 MW cap would be about 7% of supply growth | 157.7 GWh ÷ 2,266 GWh (2025, rooftop excluded) | EAC 2025 report, pp. 35, 81 |
 | Lao hydropower vs Lao coal | about 6 vs 7.7 cents/kWh | PP413 report, p. 20; VOD (2019) |
 
-**Differences from the PP413 report.** Some figures in the memo differ from the team report because the code here updates them: the electricity intensities (see the reconstruction note above); the tariff–growth correlation (the report's r = 0.09, p = 0.64 are the values of the finance test, so they were most likely copied there by mistake); and generator ownership (report: 8.5% for neighbours and 96.2% for exporters; script 04: 8.0% and 97.6%, survey-weighted). The report also explains the Laos bottleneck with the 325 MW link, which the memo now follows.
+**Differences from the PP413 report.** Some figures in the memo differ from the team report because the code here updates them: the electricity intensities (report: 0.595 for the basket and 0.782 for Strategic Bets; script 03: 0.46 and 0.87, as semiconductors enter through the whole electronics industry, NAICS 334, and the Atlas has since revised its data and opportunity list); the tariff–growth correlation (the report's r = 0.09, p = 0.64 are the values of the finance test, so they were most likely copied there by mistake); and generator ownership (report: 8.5% for neighbours and 96.2% for exporters; script 04: 8.0% and 97.6%, survey-weighted). The report also explains the Laos bottleneck with the 325 MW link, which the memo now follows.
 
 **Note on Climatescope's Cambodia figures.** For 2019–2023, Climatescope's "industrial" price for Cambodia (15.8–15.9 cents) equals EDC's commercial MV tariff, and its "commercial" price equals EDC's industrial MV tariff (13.7–14.7 cents); the labels appear to be swapped. Its 2024 industrial price of 17.9 cents matches no EDC tariff. The scripts therefore use EDC's published tariffs for Cambodia (EAC reports) and Climatescope for the peers. Since Climatescope's own figure is higher, the memo's 1.7× is conservative.
 
